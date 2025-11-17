@@ -1,0 +1,29 @@
+<!--  
+ * 과목명: 고급웹프로그래밍
+ * 과제번호: 2
+ * 이름: 우엔꽁빈
+ * 학번: 60244072 
+ -->
+
+<h2 style="margin-top: 20px;">사용자 로그인</h2>
+<%- include('partials/header') %>
+<!-- 로그인 화면 -->
+<% if (userId) { %>
+    <p style="color: red;"><strong><%= userId %></strong> 님 환영합니다.</p>
+<p>
+    <a class="btn" href="/flights">항공출발</a>
+    <a class="btn" href="/meals">기내식</a>
+    <a class="btn btn-light" href="/logout">로그아웃</a>
+</p>
+<% } else { %>
+<form method="post" action="/login" class="card">
+    <h2>로그인 하세요</h2>
+    <label>아이디</label>
+    <input name="id" placeholder="staff" /><br>
+    <label>비밀번호</label>
+    <input name="pw" type="password" placeholder="7777" /><br>
+    <button class="btn">로그인</button>
+</form>
+<% } %>
+
+<%- include('partials/footer') %>

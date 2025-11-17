@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1762591919647",
+    "airline": "KoreanAir ",
+    "to": "Sydney ",
+    "gate": "37 "
+  },
+  {
+    "id": "1762591927546",
+    "airline": "AirFrance",
+    "to": "Paris ",
+    "gate": "46"
+  },
+  {
+    "id": "1762591951106",
+    "airline": "Japan",
+    "to": "Osaka",
+    "gate": "14"
+  }
+]

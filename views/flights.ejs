@@ -1,0 +1,48 @@
+<!--  
+ * 과목명: 고급웹프로그래밍
+ * 과제번호: 2
+ * 이름: 우엔꽁빈
+ * 학번: 60244072 
+ -->
+
+<h2 style="margin-top: 20px;">Flight Departure Information</h2>
+<%- include('partials/header') %>
+
+<% if (userId) { %>
+  <p style="color: red;"><strong><%= userId %></strong> 님 환영합니다.</p>
+<% } %>
+<!-- 신규 항공편 등록 폼 -->
+<form method="post" action="/flights" class="card grid">
+  <label>airline</label>
+  <input name="airline" required />
+  <label>to</label>
+  <input name="to" required />
+  <label>gate</label>
+  <input name="gate" required />
+  <button class="btn">등록</button>
+</form>
+
+<!-- 항공편 목록 테이블 -->
+<table class="table">
+  <thead>
+    <tr><th>airline</th><th>to</th><th>gate</th><th>액션</th></tr>
+  </thead>
+  <tbody>
+    <% for (const f of list) { %>
+      <tr data-id="<%= f.id %>">
+        <td class="c-airline"><%= f.airline %></td>
+        <td class="c-to"><%= f.to %></td>
+        <td class="c-gate"><%= f.gate %></td>
+        <td>
+          <button type="button" class="btn btn-edit">수정</button>
+          <button type="button" class="btn btn-danger btn-del">삭제</button>
+        </td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<!-- 클라이언트 JS (PUT/DELETE 처리) -->
+<script src="/js/flights.js"></script>
+
+<%- include('partials/footer') %>

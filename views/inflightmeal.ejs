@@ -1,0 +1,33 @@
+<!--  
+ * 과목명: 고급웹프로그래밍
+ * 과제번호: 2
+ * 이름: 우엔꽁빈
+ * 학번: 60244072 
+ -->
+
+<h2 style="margin-top: 20px;">기내식 서비스 사진 업로드</h2>
+<%- include('partials/header') %>
+
+<% if (userId) { %>
+  <p style="color: red;"><strong><%= userId %></strong> 님 환영합니다.</p>
+<% } %>
+<!-- 사진 업로드 폼 -->
+<form method="post" action="/meals/upload" enctype="multipart/form-data" class="card">
+  <label>항공기명</label>
+  <input name="airline" placeholder="KoreanAir" /><br />
+  <label>기내식사진</label>
+  <input type="file" name="photos" multiple /><br />
+  <button class="btn">사진업로드</button>
+</form>
+<!-- 업로드된 파일 리스트 출력 -->
+<% if (files && files.length) { %>
+  <h3>업로드한 파일</h3>
+  <p>항공기명: <strong><%= airline %></strong></p>
+  <ul>
+    <% for (const n of files) { %>
+      <li><%= n %></li>
+    <% } %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>
